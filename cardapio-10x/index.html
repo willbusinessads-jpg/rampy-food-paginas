@@ -141,7 +141,7 @@
     position:relative;overflow:hidden;background:var(--hero-grad);
     padding:0 0 84px;
   }
-  .topbar{position:relative;z-index:2;padding-top:26px;padding-bottom:26px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .topbar{position:relative;z-index:2;padding-top:16px;padding-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:16px}
   .logo10x{display:inline-flex;align-items:center;gap:12px;text-decoration:none;line-height:1}
   .logo10x .mark{width:44px;height:44px;flex:none;filter:drop-shadow(0 8px 18px rgba(255,74,46,.35))}
   .logo10x .wm{display:inline-flex;align-items:baseline;gap:.32em;white-space:nowrap}
@@ -151,12 +151,13 @@
   .byline .kicker{font-size:.6rem;font-weight:600;letter-spacing:.22em;color:var(--txt-2)}
   .byline .logo{font-size:.78rem}
   .final-mark{width:76px;height:76px;margin:0 auto 30px;filter:drop-shadow(0 14px 30px rgba(255,74,46,.45))}
-  .hero-grid{position:relative;z-index:1;display:grid;gap:40px;align-items:center;padding-top:36px}
+  .hero-grid{position:relative;z-index:1;display:grid;gap:40px;align-items:center;padding-top:14px}
   .hero-copy{position:relative;z-index:2}
-  .hero h1{font-size:clamp(2.05rem,8.6vw,4.1rem);margin-top:8px;line-height:1.08}
-  .hero .sub{color:var(--txt-2);font-size:1.08rem;margin-top:22px;max-width:600px}
+  .hero h1{font-size:clamp(1.7rem,7.5vw,4.1rem);line-height:1.08}
+  .hero .sub{color:var(--txt-2);font-size:.96rem;line-height:1.5;margin-top:14px;max-width:600px}
   .hero .sub strong{color:var(--txt)}
-  .hero .cta-block{margin-top:34px;max-width:560px}
+  .hero .cta-block{margin-top:22px;max-width:560px}
+  .hero .micro{margin-top:12px}
   .circles{pointer-events:none}
   .hero .circles{
     position:absolute;z-index:0;top:-40px;right:-34%;width:92%;max-width:520px;opacity:.17;
@@ -357,6 +358,8 @@
     .offer .btn,.sticky .btn{width:100%}
     .hero{padding-bottom:120px}
     .topbar{padding-top:34px;padding-bottom:34px}
+    .hero .sub{font-size:1.08rem;line-height:1.6;margin-top:22px}
+    .hero .cta-block{margin-top:34px}
     .logo10x{gap:14px}
     .logo10x .mark{width:52px;height:52px}
     .logo10x .c{font-size:1.15rem}
@@ -387,6 +390,13 @@
     .footer .wrap{grid-template-columns:1fr auto;align-items:center}
     .footer .disclaimer{grid-column:1 / -1}
     .sticky{display:none}
+  }
+
+  @media (max-width:899px) and (min-height:780px){
+    .topbar{padding-top:22px;padding-bottom:14px}
+    .hero-grid{padding-top:22px}
+    .hero .sub{margin-top:18px;font-size:1rem}
+    .hero .cta-block{margin-top:28px}
   }
 
   @media (max-width:379px){

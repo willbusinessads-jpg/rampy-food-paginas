@@ -26,7 +26,7 @@
 
   .circles{position:fixed;z-index:0;pointer-events:none;top:-120px;right:-180px;width:520px;opacity:.16}
 
-  .page{position:relative;z-index:1;max-width:520px;margin:0 auto;
+  .rf-page{position:relative;z-index:1;max-width:520px;margin:0 auto;
     padding:28px 20px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;min-height:100svh}
 
   .logo{display:inline-flex;align-items:baseline;gap:.5em;font-size:1.05rem;line-height:1;align-self:center}
@@ -91,7 +91,7 @@
   @keyframes rise{to{opacity:1;transform:none}}
 
   @media (min-width:700px){
-    .page{padding-top:64px}
+    .rf-page{padding-top:64px}
     .intro{margin-top:56px}
     .circles{width:720px;right:-200px;top:-160px}
   }
@@ -130,7 +130,7 @@ fbq('track', 'PageView');
 
 <svg class="circles" viewBox="0 0 600 900" aria-hidden="true"><g fill="none" stroke="#FF4A2E" stroke-width="1.6"><circle cx="300" cy="190" r="180"/><circle cx="300" cy="330" r="180"/><circle cx="300" cy="490" r="180"/><circle cx="300" cy="640" r="180"/><circle cx="300" cy="420" r="105"/></g></svg>
 
-<main class="page">
+<main class="rf-page">
   <span class="logo" aria-label="Rampy Food"><span class="r">RAMPY</span><span class="f">FOOD</span></span>
 
   <header class="intro">

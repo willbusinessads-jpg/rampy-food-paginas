@@ -202,6 +202,7 @@
   document.querySelectorAll("[data-link]").forEach(a => {
     const url = LINKS[a.dataset.link];
     if (url && url !== "#") a.href = url;
+    else a.addEventListener("click", e => e.preventDefault()); // sem link ainda: não faz nada
   });
 
 }

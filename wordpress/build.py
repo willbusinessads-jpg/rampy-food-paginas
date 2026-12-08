@@ -50,8 +50,7 @@ FONT_LINKS = """<link rel="preconnect" href="https://fonts.googleapis.com">
 
 
 def links_extra(body: str) -> str:
-    # Botão "Bastidores" fica escondido até ter link.
-    body = re.sub(r'\s*<li class="rv">\s*<a class="link" data-link="bastidores".*?</li>', "", body, flags=re.S)
+    # "Bastidores" aparece sem link (href="#", clique não faz nada) até o link chegar.
     body = body.replace(
         'cardapio10x: "https://willbusinessads-jpg.github.io/rampy-food-paginas/cardapio-10x/"',
         'cardapio10x: "https://rampyfood.com/cardapio/"',

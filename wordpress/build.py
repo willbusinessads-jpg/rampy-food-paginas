@@ -54,9 +54,9 @@ def links_extra(body: str) -> str:
     body = re.sub(r'\s*<li class="rv">\s*<a class="link" data-link="bastidores".*?</li>', "", body, flags=re.S)
     body = body.replace(
         'cardapio10x: "https://willbusinessads-jpg.github.io/rampy-food-paginas/cardapio-10x/"',
-        'cardapio10x: "https://rampyfood.com/cardapio-10x/"',
+        'cardapio10x: "https://rampyfood.com/cardapio/"',
     )
-    assert "rampyfood.com/cardapio-10x" in body
+    assert "rampyfood.com/cardapio/" in body
     return body
 
 

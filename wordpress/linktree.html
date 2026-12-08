@@ -1,0 +1,189 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0!important;padding:0!important}
+  .wp-site-blocks,.wp-site-blocks>*,.wp-block-post-content,.entry-content{
+    max-width:none!important;margin:0!important;padding:0!important}
+  .wp-block-post-content>*,.wp-site-blocks>*+*{margin-block-start:0!important;max-width:none!important}
+  .wp-block-html{margin:0!important}
+</style>
+<style>
+  :root{
+    --bg:#120A1F;--bg-2:#1C1029;--coral:#FF4A2E;--txt:#F5EFEC;--txt-2:#BDB1C4;
+    --line:#5E2633;--wine:#4A0D17;--wine-2:#5B1A2C;--radius:28px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;min-height:100vh;min-height:100svh;color:var(--txt);
+    font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55;
+    background:#120A1F radial-gradient(circle at 100% 100%, #E8452C 0%, #4A0D17 22%, #120A1F 52%) fixed;
+    -webkit-font-smoothing:antialiased;overflow-x:clip;
+  }
+  svg{display:block}
+  :focus-visible{outline:3px solid var(--txt);outline-offset:3px;border-radius:12px}
+
+  .circles{position:fixed;z-index:0;pointer-events:none;top:-120px;right:-180px;width:520px;opacity:.16}
+
+  .page{position:relative;z-index:1;max-width:520px;margin:0 auto;
+    padding:28px 20px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;min-height:100svh}
+
+  .logo{display:inline-flex;align-items:baseline;gap:.5em;font-size:1.05rem;line-height:1;align-self:center}
+  .logo .r{font-weight:800;color:var(--txt);letter-spacing:.22em}
+  .logo .f{font-weight:400;color:var(--coral);letter-spacing:.22em}
+
+  .intro{text-align:center;margin-top:28px}
+  .intro h1{margin:0;font-weight:800;font-size:clamp(1.35rem,5.9vw,2rem);line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+  .intro h1 .hl{color:var(--coral)}
+
+  .links{display:grid;gap:12px;margin-top:26px;list-style:none;padding:0}
+
+  /* Base de cada botão */
+  .link{
+    position:relative;display:flex;align-items:center;gap:16px;min-height:76px;padding:12px 18px 12px 14px;
+    border-radius:24px;text-decoration:none;color:var(--txt);
+    background:var(--bg-2);border:2px solid var(--line);
+    transition:transform .2s ease,border-color .2s ease,background .2s ease;
+  }
+  .link:hover{transform:translateY(-2px);border-color:var(--coral)}
+  .link:active{transform:none}
+  .ico{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+    background:rgba(255,74,46,.12);border:1.5px solid rgba(255,74,46,.4)}
+  .ico svg{width:26px;height:26px}
+  .ico.mark{background:none;border:0}
+  .ico.mark svg{width:52px;height:52px}
+  .label{flex:1;min-width:0}
+  .kicker{display:block;font-size:.66rem;font-weight:800;letter-spacing:.18em;color:var(--coral);margin-bottom:4px}
+  .title{display:block;font-weight:800;font-size:1.02rem;line-height:1.3}
+  .title .t10{color:var(--coral)}
+  .arrow{flex:none;width:22px;height:22px;color:var(--coral)}
+
+  /* ---------- Botão principal: Cardápio 10x em coral ---------- */
+  .link.main{background:var(--coral);border-color:var(--coral);color:var(--bg);
+    box-shadow:0 18px 40px -16px rgba(255,74,46,.75);animation:pulse 2.6s ease-out infinite}
+  .link.main .kicker{color:var(--bg);opacity:.75}
+  .link.main .title .t10{color:var(--bg)}
+  .link.main .arrow{color:var(--bg)}
+  .link.main .ico.mark rect{fill:var(--bg)}
+  .link.main .ico.mark g,.link.main .ico.mark circle{stroke:var(--coral)}
+  .link.main:hover{border-color:var(--coral);filter:brightness(1.05)}
+  @keyframes pulse{
+    0%{box-shadow:0 18px 40px -16px rgba(255,74,46,.75),0 0 0 0 rgba(255,74,46,.4)}
+    70%{box-shadow:0 18px 40px -16px rgba(255,74,46,.75),0 0 0 14px rgba(255,74,46,0)}
+    100%{box-shadow:0 18px 40px -16px rgba(255,74,46,.75),0 0 0 0 rgba(255,74,46,0)}
+  }
+
+
+  .contact{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);text-align:center}
+  .contact p{margin:0 0 12px;color:var(--txt-2);font-size:.92rem;text-wrap:balance}
+  .btn-contact{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 22px;
+    border-radius:999px;border:2px solid var(--txt);color:var(--txt);text-decoration:none;
+    font-weight:800;font-size:.9rem;letter-spacing:.06em;transition:background .2s ease,color .2s ease}
+  .btn-contact svg{width:22px;height:22px;flex:none}
+  .btn-contact:hover{background:var(--txt);color:var(--bg)}
+  .foot{margin-top:auto;padding-top:24px;text-align:center;color:var(--txt-2);font-size:.76rem}
+
+
+  /* Reveal */
+  .js .rv{opacity:0;transform:translateY(16px);animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards}
+  .js .rv:nth-child(2){animation-delay:.08s}.js .rv:nth-child(3){animation-delay:.16s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  @media (min-width:700px){
+    .page{padding-top:64px}
+    .intro{margin-top:56px}
+    .circles{width:720px;right:-200px;top:-160px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .link.main{animation:none}
+    .js .rv{opacity:1;transform:none;animation:none}
+    .link{transition:none}
+  }
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '837529198132415');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=837529198132415&ev=PageView&noscript=1"></noscript>
+<!-- /Meta Pixel -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark10x" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="18" fill="#FF4A2E"/>
+      <circle cx="32" cy="32" r="25" fill="none" stroke="#120A1F" stroke-opacity=".16" stroke-width="1.6"/>
+      <g fill="none" stroke="#120A1F" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18.5 45.5L43.5 20.5"/><path d="M30.5 19.5H44.5V33.5"/><path d="M19.5 19.5L27 27M36 36l9.5 9.5"/>
+      </g>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<svg class="circles" viewBox="0 0 600 900" aria-hidden="true"><g fill="none" stroke="#FF4A2E" stroke-width="1.6"><circle cx="300" cy="190" r="180"/><circle cx="300" cy="330" r="180"/><circle cx="300" cy="490" r="180"/><circle cx="300" cy="640" r="180"/><circle cx="300" cy="420" r="105"/></g></svg>
+
+<main class="page">
+  <span class="logo" aria-label="Rampy Food"><span class="r">RAMPY</span><span class="f">FOOD</span></span>
+
+  <header class="intro">
+    <h1>Descubra as nossas soluções que estão fazendo donos de restaurantes alcançarem resultados expressivos e aumentarem <span class="hl">até 60% do faturamento mensal.</span></h1>
+  </header>
+
+  <ul class="links">
+    <li class="rv">
+      <a class="link main" data-link="cardapio10x" href="#">
+        <span class="ico mark" aria-hidden="true"><svg><use href="#mark10x"/></svg></span>
+        <span class="label"><span class="kicker">CURSO ONLINE</span><span class="title">Cardápio <span class="t10">10x</span></span></span>
+        <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+    </li>
+    <li class="rv">
+      <a class="link" data-link="implementacao" href="#">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FF4A2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="13" width="3" height="5" rx="1"/><rect x="10.5" y="9.5" width="3" height="8.5" rx="1"/><rect x="15.5" y="5.5" width="3" height="12.5" rx="1"/><path d="M5 9.5l4.5-4 3 2L18 2.5M14.5 2.5H18V6"/></svg>
+        </span>
+        <span class="label"><span class="title">Implementação Rampy Food</span></span>
+        <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+    </li>
+  </ul>
+
+  <div class="contact">
+    <p>Ficou com dúvida sobre qual é a melhor para o seu restaurante?</p>
+    <a class="btn-contact" data-link="especialista" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6z"/><path d="M8.5 10.5h7M8.5 13.8h4.5"/></svg>
+      FALAR COM UM ESPECIALISTA
+    </a>
+  </div>
+
+  <p class="foot">© 2026 Rampy Food</p>
+</main>
+
+
+<script>
+{
+  /* ====== LINKS DOS BOTÕES ====== */
+  const LINKS = {
+    cardapio10x: "https://rampyfood.com/cardapio-10x/",
+    bastidores: "#",            // [LINK — confirmar]
+    implementacao: "https://wa.me/5544988551307?text=" + encodeURIComponent("Olá! Quero saber mais sobre a Implementação Rampy Food."),
+    especialista: "https://wa.me/5544988551307?text=Ol%C3%A1!%20Vim%20atrav%C3%A9s%20do%20an%C3%BAncio%20e%20queria%20saber%20mais%20sobre%20a%20Rampy%20Food."
+  };
+  /* ============================== */
+
+  document.documentElement.classList.add("js");
+  document.querySelectorAll("[data-link]").forEach(a => {
+    const url = LINKS[a.dataset.link];
+    if (url && url !== "#") a.href = url;
+  });
+
+}
+</script>
